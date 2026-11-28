@@ -1,6 +1,6 @@
 ---
 title: 'Air-Fryer Crispy Chicken'
-image: 'air-fryer-crispy-chicken.svg'
+image: 'air-fryer-crispy-chicken.webp'
 author: 'Simon'
 prep_time: 20
 cook_time: 15

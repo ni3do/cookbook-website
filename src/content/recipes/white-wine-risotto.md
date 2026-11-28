@@ -1,6 +1,6 @@
 ---
 title: 'White Wine Risotto'
-image: 'white-wine-risotto.svg'
+image: 'white-wine-risotto.webp'
 author: 'Simon'
 prep_time: 10
 cook_time: 30

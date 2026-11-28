@@ -1,6 +1,6 @@
 ---
 title: 'Cinque Pi'
-image: 'cinque-pi.png'
+image: 'cinque-pi.webp'
 author: 'Simon'
 prep_time: 5
 cook_time: 15
