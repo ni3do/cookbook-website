@@ -1,6 +1,6 @@
 ---
 title: 'Spicy Tofu & Chicken Udon'
-image: 'spicy-tofu-chicken-udon.svg'
+image: 'spicy-tofu-chicken-udon.webp'
 author: 'Simon'
 prep_time: 15
 cook_time: 15

@@ -1,6 +1,6 @@
 ---
 title: 'Pan-Seared Steak'
-image: 'pan-seared-steak.svg'
+image: 'pan-seared-steak.webp'
 author: 'Simon'
 prep_time: 5
 cook_time: 10
