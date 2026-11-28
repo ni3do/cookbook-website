@@ -1,6 +1,6 @@
 ---
 title: 'Bolognese'
-image: 'bolognese.png'
+image: 'bolognese.webp'
 author: 'Simon'
 prep_time: 30
 cook_time: 150

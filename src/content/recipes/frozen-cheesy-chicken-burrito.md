@@ -1,6 +1,6 @@
 ---
 title: 'Frozen Cheesy Chicken Burritos'
-image: 'frozen-cheesy-chicken-burrito.png'
+image: 'frozen-cheesy-chicken-burrito.webp'
 author: 'Simon'
 prep_time: 60
 cook_time: 240

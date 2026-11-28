@@ -1,6 +1,6 @@
 ---
 title: 'Hollandaise'
-image: 'hollandaise.png'
+image: 'hollandaise.webp'
 author: 'Simon'
 prep_time: 15
 cook_time: 30

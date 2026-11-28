@@ -1,6 +1,6 @@
 ---
 title: 'Beet Wellington'
-image: 'beet-wellington.jpg'
+image: 'beet-wellington.webp'
 author: 'Simon'
 prep_time: 60
 cook_time: 70
