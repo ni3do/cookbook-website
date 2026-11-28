@@ -1,6 +1,6 @@
 ---
 title: 'Pizza Napoletana'
-image: 'neapolitan-pizza.png'
+image: 'pizza-napoletana.webp'
 author: 'Simon'
 prep_time: 60
 cook_time: 30
