@@ -12,11 +12,18 @@ function escapeHtml(text: string): string {
     .replace(/'/g, '&#39;');
 }
 
-export function renderInlineMarkdown(text: string): string {
+export function renderInlineMarkdown(
+  text: string,
+  options: { scaleAmounts?: boolean } = {}
+): string {
+  const amountTag = options.scaleAmounts
+    ? '<strong class="scalable-amount text-ctp-peach" data-original="$1">$1</strong>'
+    : '<strong class="text-ctp-peach">$1</strong>';
+
   return escapeHtml(text)
-    .replace(/`([^`]+)`/g, '<strong class="text-ctp-peach">$1</strong>')
+    .replace(/`([^`]+)`/g, amountTag)
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
+    .replace(/(^|[^*])\*([^\*\s][^*]*)\*/g, '$1<em>$2</em>');
 }
 
 /** Strip inline markdown markers, for plain-text contexts like JSON-LD. */
