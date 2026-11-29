@@ -346,7 +346,15 @@ export function matchStepIngredients(
       if (
         aWords.length > bWords.length &&
         containsPhrase(aWords, bWords) &&
-        a.score >= b.score
+        a.score >= b.score &&
+        // Only suppress when the step actually names the more specific item
+        // ("green onion" hides "onion"). Do not drop a shorter item that was
+        // pulled in by a different group heading (toasted sesame oil vs
+        // drizzle sesame oil).
+        (containsPhrase(stepWords, aWords) ||
+          aWords.some(
+            (w) => !bWords.includes(w) && containsPhrase(stepWords, [w])
+          ))
       ) {
         suppressed.add(keyOf(b.item));
       }

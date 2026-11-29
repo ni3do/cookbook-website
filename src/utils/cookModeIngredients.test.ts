@@ -40,10 +40,20 @@ describe('parseRecipeContent', () => {
     const { sections } = load('korean-beef-bulgogi-bowls');
     assert.deepEqual(
       sections.map((s) => s.heading),
-      ['Bulgogi', 'Drizzle Sauce', 'To Serve']
+      [
+        'Rice',
+        'Beef',
+        'Bulgogi Sauce',
+        'Drizzle Sauce',
+        'Sriracha Mayo',
+        'Toppings',
+      ]
     );
-    assert.ok(sections[0].items.some((i) => i.includes('ground beef')));
-    assert.ok(sections[1].items.some((i) => i.includes('rice vinegar')));
+    assert.ok(sections[1].items.some((i) => i.includes('ground beef')));
+    assert.ok(
+      sections[2].items.some((i) => i.includes('onion, finely grated'))
+    );
+    assert.ok(sections[3].items.some((i) => i.includes('rice vinegar')));
   });
 });
 
@@ -104,33 +114,58 @@ describe('matchStepIngredients', () => {
     assert.ok(!infused.some((i) => /clarified|ghee|unsalted butter/.test(i)));
   });
 
-  it('expands a distinctive group heading and uses amounts as a tie-break', () => {
+  it('keeps rice, beef, sauces, and toppings distinct on bulgogi bowls', () => {
     const { sections, steps } = load('korean-beef-bulgogi-bowls');
 
-    const step1 = names(steps[0], sections);
-    // "bulgogi sauce ingredients" and "drizzle sauce ingredients"
-    assert.ok(step1.some((i) => i.includes('ground beef')));
-    assert.ok(step1.some((i) => i.includes('rice vinegar')));
-    // To Serve should not be pulled in
-    assert.ok(!step1.some((i) => i.includes('avocado')));
+    const rice = names(steps[0], sections);
+    assert.ok(rice.some((i) => i.includes('short-grain rice')));
+    assert.ok(!rice.some((i) => i.includes('rice vinegar')));
+    assert.ok(!rice.some((i) => i.includes('ground beef')));
 
-    const spinachStep = names(steps[1], sections);
-    // `2 tsp` oil uniquely identifies the spinach oil
-    assert.ok(
-      spinachStep.some((i) => i.includes('canola oil (for the spinach)'))
-    );
-    assert.ok(!spinachStep.some((i) => i.includes('`1 tbsp` canola oil')));
-    assert.ok(spinachStep.some((i) => i.includes('baby spinach')));
+    const brown = names(steps[1], sections);
+    assert.ok(brown.some((i) => i.includes('ground beef')));
+    assert.ok(brown.some((i) => i.includes('neutral oil')));
+    assert.ok(!brown.some((i) => i.includes('sesame oil')));
+    assert.ok(!brown.some((i) => i.includes('soy')));
 
-    const beefStep = names(steps[2], sections);
-    assert.ok(beefStep.some((i) => i.includes('ground beef')));
+    const sauces = names(steps[2], sections);
+    assert.ok(sauces.some((i) => i.includes('onion, finely grated')));
+    assert.ok(sauces.some((i) => i.includes('red apple')));
+    assert.ok(sauces.some((i) => i.includes('rice vinegar')));
+    assert.ok(sauces.some((i) => i.includes('mayonnaise')));
+    assert.ok(sauces.some((i) => i.includes('sriracha')));
+    assert.ok(sauces.some((i) => i.includes('toasted sesame oil')));
+    assert.ok(sauces.some((i) => i.includes('`1 tbsp` sesame oil')));
+    assert.ok(!sauces.some((i) => i.includes('ground beef')));
+    assert.ok(!sauces.some((i) => i.includes('cucumber')));
+    assert.ok(!sauces.some((i) => i.includes('carrot')));
 
-    const assemble = names(steps[4], sections);
-    assert.ok(assemble.some((i) => i.includes('avocado')));
-    assert.ok(assemble.some((i) => i.includes('pickled ginger')));
-    assert.ok(assemble.some((i) => i.includes('green onion')));
+    const caramelize = names(steps[3], sections);
+    assert.ok(caramelize.some((i) => i.includes('ground beef')));
+    assert.ok(caramelize.some((i) => i.includes('brown sugar')));
+    assert.ok(!caramelize.some((i) => i.includes('rice vinegar')));
+    assert.ok(!caramelize.some((i) => i.includes('mayonnaise')));
+    assert.ok(!caramelize.some((i) => i.includes('sriracha')));
+
+    const eggs = names(steps[4], sections);
+    assert.ok(eggs.some((i) => /egg/.test(i)));
+    assert.ok(!eggs.some((i) => i.includes('ground beef')));
+
+    const slice = names(steps[5], sections);
+    assert.ok(slice.some((i) => i.includes('carrot')));
+    assert.ok(slice.some((i) => i.includes('cucumber')));
+    assert.ok(slice.some((i) => i.includes('green onion')));
+    assert.ok(!slice.some((i) => i.includes('onion, finely grated')));
+
+    const assemble = names(steps[6], sections);
+    assert.ok(assemble.some((i) => i.includes('short-grain rice')));
+    assert.ok(assemble.some((i) => i.includes('ground beef')));
+    assert.ok(assemble.some((i) => /egg/.test(i)));
     assert.ok(assemble.some((i) => i.includes('sesame seeds')));
+    assert.ok(assemble.some((i) => i.includes('green onion')));
     assert.ok(assemble.some((i) => i.includes('carrot')));
+    assert.ok(assemble.some((i) => i.includes('rice vinegar')));
+    assert.ok(assemble.some((i) => i.includes('mayonnaise')));
     // Don't also pull the grated onion when "green onion" is present
     assert.ok(!assemble.some((i) => i.includes('onion, finely grated')));
   });
