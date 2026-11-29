@@ -1,12 +1,25 @@
 ---
 import { renderInlineMarkdown } from '../utils/inlineMarkdown';
+import {
+  matchStepIngredients,
+  type IngredientSection,
+} from '../utils/cookModeIngredients';
 
 interface Props {
   steps: string[];
   slug: string;
+  ingredientSections?: IngredientSection[];
 }
 
-const { steps, slug } = Astro.props;
+const { steps, slug, ingredientSections = [] } = Astro.props;
+
+const hasIngredients = ingredientSections.some(
+  (section) => section.items.length > 0
+);
+
+const stepIngredients = steps.map((step) =>
+  matchStepIngredients(step, ingredientSections)
+);
 ---
 
 <div class="cook-mode hidden" data-slug={slug}>
@@ -14,9 +27,9 @@ const { steps, slug } = Astro.props;
   <div class="cook-mode-overlay fixed inset-0 z-50 bg-ctp-base flex flex-col">
     {/* Header */}
     <div
-      class="flex items-center justify-between px-6 py-4 border-b border-ctp-surface1"
+      class="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-ctp-surface1 gap-3"
     >
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-3 min-w-0">
         <div
           class="wake-lock-indicator flex items-center gap-2 px-3 py-1.5 rounded-full bg-ctp-surface0 text-sm"
         >
@@ -26,57 +39,182 @@ const { steps, slug } = Astro.props;
         </div>
       </div>
 
-      <button
-        type="button"
-        class="exit-cook-mode p-2 rounded-full bg-ctp-surface0 hover:bg-ctp-surface1 transition-colors"
-        aria-label="Exit cook mode"
-      >
-        <svg
-          class="w-6 h-6 text-ctp-text"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          stroke-width="2"
+      <div class="flex items-center gap-2">
+        {
+          hasIngredients && (
+            <button
+              type="button"
+              class="ingredients-toggle inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-ctp-surface0 hover:bg-ctp-surface1 text-ctp-text transition-colors"
+              aria-label="Show ingredients"
+              aria-expanded="false"
+              aria-controls={`cook-ingredients-${slug}`}
+            >
+              <svg
+                class="w-5 h-5 text-ctp-peach"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+                />
+              </svg>
+              <span class="text-sm sm:text-base font-medium">Ingredients</span>
+            </button>
+          )
+        }
+
+        <button
+          type="button"
+          class="exit-cook-mode p-2 rounded-full bg-ctp-surface0 hover:bg-ctp-surface1 transition-colors"
+          aria-label="Exit cook mode"
         >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
-      </button>
+          <svg
+            class="w-6 h-6 text-ctp-text"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
     </div>
 
-    {/* Step Content */}
-    <div
-      class="flex-1 flex flex-col items-center justify-center px-6 py-8 overflow-y-auto"
-    >
-      <div class="step-progress text-ctp-subtext1 text-lg mb-4">
-        Step <span class="step-current">1</span> of <span class="step-total"
-          >{steps.length}</span
-        >
-      </div>
+    <div class="flex-1 flex overflow-hidden relative">
+      {
+        hasIngredients && (
+          <>
+            <button
+              type="button"
+              class="ingredients-backdrop lg:hidden absolute inset-0 bg-black/50 z-10 hidden"
+              aria-label="Close ingredients"
+            />
+            <aside
+              id={`cook-ingredients-${slug}`}
+              class="cook-ingredients-panel flex flex-col bg-ctp-mantle border-ctp-surface1 z-20"
+            >
+              <div class="flex items-center justify-between px-4 py-3 border-b border-ctp-surface1 lg:hidden">
+                <h2 class="text-lg font-semibold text-ctp-text">Ingredients</h2>
+                <button
+                  type="button"
+                  class="ingredients-close p-2 rounded-full hover:bg-ctp-surface0 text-ctp-text"
+                  aria-label="Close ingredients"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    stroke-width="2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="flex-1 overflow-y-auto px-4 py-4">
+                {ingredientSections.map((section, sectionIndex) => (
+                  <div class="mb-5 last:mb-0">
+                    {section.heading.toLowerCase() !== 'ingredients' && (
+                      <h3 class="text-xs font-semibold text-ctp-subtext0 uppercase tracking-wide mb-2">
+                        {section.heading}
+                      </h3>
+                    )}
+                    <ul class="space-y-2">
+                      {section.items.map((ingredient, index) => (
+                        <li class="flex items-start gap-3">
+                          <input
+                            type="checkbox"
+                            id={`cook-ingredient-${slug}-${sectionIndex}-${index}`}
+                            class="ingredient-checkbox mt-1 w-5 h-5 rounded border-ctp-surface2 bg-ctp-surface1 text-ctp-mauve focus:ring-ctp-mauve focus:ring-offset-0 cursor-pointer"
+                            data-slug={slug}
+                            data-section={sectionIndex}
+                            data-index={index}
+                          />
+                          <label
+                            for={`cook-ingredient-${slug}-${sectionIndex}-${index}`}
+                            class="ingredient-label text-base sm:text-lg text-ctp-text cursor-pointer select-none leading-snug"
+                            set:html={renderInlineMarkdown(ingredient, {
+                              scaleAmounts: true,
+                            })}
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </aside>
+          </>
+        )
+      }
 
-      <div class="step-content max-w-2xl text-center">
-        {
-          steps.map((step, index) => (
-            <div class="step-item hidden" data-step={index}>
-              <p
-                class="text-2xl md:text-3xl lg:text-4xl leading-relaxed text-ctp-text font-medium"
-                set:html={renderInlineMarkdown(step)}
-              />
-            </div>
-          ))
-        }
+      {/* Step Content */}
+      <div
+        class="flex-1 flex flex-col items-center justify-start px-5 sm:px-8 py-6 overflow-y-auto"
+      >
+        <div class="step-progress text-ctp-subtext1 text-lg mb-4">
+          Step <span class="step-current">1</span> of <span class="step-total"
+            >{steps.length}</span
+          >
+        </div>
+
+        <div class="step-content w-full max-w-2xl">
+          {
+            steps.map((step, index) => (
+              <div class="step-item hidden text-center" data-step={index}>
+                <p
+                  class="text-2xl md:text-3xl lg:text-4xl leading-relaxed text-ctp-text font-medium"
+                  set:html={renderInlineMarkdown(step)}
+                />
+                {stepIngredients[index].length > 0 && (
+                  <ul class="step-ingredients mt-8 text-left mx-auto max-w-lg space-y-2">
+                    {stepIngredients[index].map((item) => (
+                      <li class="flex items-start gap-3 bg-ctp-surface0 border border-ctp-surface1 rounded-xl px-3 py-2">
+                        <input
+                          type="checkbox"
+                          id={`cook-step-${slug}-${index}-${item.sectionIndex}-${item.itemIndex}`}
+                          class="ingredient-checkbox mt-1 w-5 h-5 rounded border-ctp-surface2 bg-ctp-surface1 text-ctp-mauve focus:ring-ctp-mauve focus:ring-offset-0 cursor-pointer"
+                          data-slug={slug}
+                          data-section={item.sectionIndex}
+                          data-index={item.itemIndex}
+                        />
+                        <label
+                          for={`cook-step-${slug}-${index}-${item.sectionIndex}-${item.itemIndex}`}
+                          class="ingredient-label text-lg md:text-xl text-ctp-text cursor-pointer select-none leading-snug"
+                          set:html={renderInlineMarkdown(item.raw, {
+                            scaleAmounts: true,
+                          })}
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))
+          }
+        </div>
       </div>
     </div>
 
     {/* Navigation */}
     <div
-      class="flex items-center justify-between px-6 py-6 border-t border-ctp-surface1 bg-ctp-mantle"
+      class="flex items-center justify-between px-4 sm:px-6 py-4 sm:py-6 border-t border-ctp-surface1 bg-ctp-mantle gap-3"
     >
       <button
         type="button"
-        class="step-prev flex items-center gap-2 px-6 py-3 rounded-xl bg-ctp-surface0 hover:bg-ctp-surface1 text-ctp-text transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        class="step-prev flex items-center gap-2 px-4 sm:px-6 py-3 rounded-xl bg-ctp-surface0 hover:bg-ctp-surface1 text-ctp-text transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         aria-label="Previous step"
       >
         <svg
@@ -94,7 +232,7 @@ const { steps, slug } = Astro.props;
         <span class="text-lg font-medium">Previous</span>
       </button>
 
-      <div class="step-dots flex gap-2">
+      <div class="step-dots flex gap-2 flex-wrap justify-center max-w-[30vw]">
         {
           steps.map((_, index) => (
             <button
@@ -109,7 +247,7 @@ const { steps, slug } = Astro.props;
 
       <button
         type="button"
-        class="step-next flex items-center gap-2 px-6 py-3 rounded-xl bg-ctp-mauve hover:bg-ctp-mauve/90 text-ctp-base transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        class="step-next flex items-center gap-2 px-4 sm:px-6 py-3 rounded-xl bg-ctp-mauve hover:bg-ctp-mauve/90 text-ctp-base transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         aria-label="Next step"
       >
         <span class="text-lg font-medium">Next</span>
@@ -174,12 +312,13 @@ const { steps, slug } = Astro.props;
   }
 
   function initCookMode() {
-    const cookModes = document.querySelectorAll('.cook-mode');
     const toggleBtns = document.querySelectorAll('.cook-mode-toggle');
 
     toggleBtns.forEach((toggleBtn) => {
       const slug = (toggleBtn as HTMLElement).dataset.slug;
       if (!slug) return;
+      if ((toggleBtn as HTMLElement).dataset.cookModeInit === '1') return;
+      (toggleBtn as HTMLElement).dataset.cookModeInit = '1';
 
       const cookMode = document.querySelector(
         `.cook-mode[data-slug="${slug}"]`
@@ -195,6 +334,16 @@ const { steps, slug } = Astro.props;
       const currentEl = cookMode.querySelector('.step-current');
       const wakeLockDot = cookMode.querySelector('.wake-lock-dot');
       const wakeLockText = cookMode.querySelector('.wake-lock-text');
+      const ingredientsToggle = cookMode.querySelector(
+        '.ingredients-toggle'
+      ) as HTMLButtonElement | null;
+      const ingredientsPanel = cookMode.querySelector(
+        '.cook-ingredients-panel'
+      ) as HTMLElement | null;
+      const ingredientsBackdrop = cookMode.querySelector(
+        '.ingredients-backdrop'
+      ) as HTMLElement | null;
+      const ingredientsClose = cookMode.querySelector('.ingredients-close');
 
       const totalSteps = stepItems.length;
       const storageKey = `cook-mode-step-${slug}`;
@@ -206,6 +355,38 @@ const { steps, slug } = Astro.props;
       }
 
       let wakeLock: WakeLockSentinel | null = null;
+
+      function isDesktop() {
+        return window.matchMedia('(min-width: 1024px)').matches;
+      }
+
+      function ingredientsAreOpen() {
+        if (!ingredientsPanel) return false;
+        if (isDesktop()) {
+          return !overlay?.classList.contains('is-ingredients-collapsed');
+        }
+        return ingredientsPanel.classList.contains('is-open');
+      }
+
+      function setIngredientsOpen(open: boolean) {
+        if (!ingredientsPanel || !overlay) return;
+        if (isDesktop()) {
+          overlay.classList.toggle('is-ingredients-collapsed', !open);
+          ingredientsPanel.classList.remove('is-open');
+          ingredientsBackdrop?.classList.add('hidden');
+        } else {
+          overlay.classList.remove('is-ingredients-collapsed');
+          ingredientsPanel.classList.toggle('is-open', open);
+          ingredientsBackdrop?.classList.toggle('hidden', !open);
+        }
+        if (ingredientsToggle) {
+          ingredientsToggle.setAttribute('aria-expanded', String(open));
+          ingredientsToggle.setAttribute(
+            'aria-label',
+            open ? 'Hide ingredients' : 'Show ingredients'
+          );
+        }
+      }
 
       function updateStepDisplay() {
         // Update step items visibility
@@ -309,11 +490,14 @@ const { steps, slug } = Astro.props;
       function enterCookMode() {
         cookMode.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
+        // Desktop: show the full list by default. Mobile: keep the step unobstructed.
+        setIngredientsOpen(isDesktop());
         updateStepDisplay();
         requestWakeLock();
       }
 
       function exitCookMode() {
+        setIngredientsOpen(false);
         cookMode.classList.add('hidden');
         document.body.style.overflow = '';
         releaseWakeLock();
@@ -323,6 +507,16 @@ const { steps, slug } = Astro.props;
       toggleBtn.addEventListener('click', enterCookMode);
 
       exitBtn?.addEventListener('click', exitCookMode);
+
+      ingredientsToggle?.addEventListener('click', () => {
+        setIngredientsOpen(!ingredientsAreOpen());
+      });
+      ingredientsBackdrop?.addEventListener('click', () => {
+        setIngredientsOpen(false);
+      });
+      ingredientsClose?.addEventListener('click', () => {
+        setIngredientsOpen(false);
+      });
 
       prevBtn.addEventListener('click', () => {
         if (currentStep > 0) {
@@ -368,7 +562,11 @@ const { steps, slug } = Astro.props;
             }
             break;
           case 'Escape':
-            exitCookMode();
+            if (!isDesktop() && ingredientsAreOpen()) {
+              setIngredientsOpen(false);
+            } else {
+              exitCookMode();
+            }
             break;
         }
       }
@@ -422,5 +620,44 @@ const { steps, slug } = Astro.props;
 
   .step-dot:hover {
     transform: scale(1.2);
+  }
+
+  /* Mobile: bottom sheet. Desktop: persistent sidebar. */
+  .cook-ingredients-panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 75%;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+    border-top-width: 1px;
+    transform: translateY(100%);
+    transition: transform 0.25s ease;
+  }
+
+  .cook-ingredients-panel.is-open {
+    transform: translateY(0);
+  }
+
+  @media (min-width: 1024px) {
+    .cook-ingredients-panel {
+      position: relative;
+      left: auto;
+      right: auto;
+      bottom: auto;
+      width: 22rem;
+      max-height: none;
+      height: 100%;
+      border-radius: 0;
+      border-top-width: 0;
+      border-right-width: 1px;
+      transform: none;
+      transition: none;
+    }
+
+    .cook-mode-overlay.is-ingredients-collapsed .cook-ingredients-panel {
+      display: none;
+    }
   }
 </style>

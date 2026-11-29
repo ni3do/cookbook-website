@@ -9,6 +9,7 @@ import RecipeSchema from '../../components/RecipeSchema.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { getRatingStats } from '../../lib/ratings';
 import { renderInlineMarkdown } from '../../utils/inlineMarkdown';
+import { parseRecipeContent } from '../../utils/parseRecipeContent';
 
 // Prerender all recipe pages at build time
 export const prerender = true;
@@ -48,62 +49,6 @@ const { Content, headings } = await recipe.render();
 
 // Parse the raw body to extract ingredients and steps sections
 const rawBody = recipe.body;
-
-// Helper to parse markdown content into sections
-function parseRecipeContent(content: string) {
-  const sections: {
-    type: 'ingredients' | 'steps';
-    heading: string;
-    items: string[];
-  }[] = [];
-
-  // Split by h2 headings (## Heading)
-  const parts = content.split(/^## /m).filter(Boolean);
-
-  for (const part of parts) {
-    const lines = part.trim().split('\n');
-    const heading = lines[0].trim();
-    const body = lines.slice(1).join('\n').trim();
-
-    // Determine if this is ingredients or steps
-    const headingLower = heading.toLowerCase();
-
-    if (
-      headingLower === 'steps' ||
-      headingLower === 'instructions' ||
-      headingLower === 'directions' ||
-      headingLower === 'method'
-    ) {
-      // Parse numbered steps
-      const stepMatches = body.match(/^\d+\.\s+.+$/gm);
-      if (stepMatches) {
-        sections.push({
-          type: 'steps',
-          heading,
-          items: stepMatches.map((step) =>
-            step.replace(/^\d+\.\s+/, '').trim()
-          ),
-        });
-      }
-    } else if (body.includes('- ')) {
-      // This is an ingredients section (has bullet points)
-      const ingredients = body
-        .split('\n')
-        .filter((line) => line.trim().startsWith('- '))
-        .map((line) => line.replace(/^-\s+/, '').trim());
-
-      if (ingredients.length > 0) {
-        sections.push({
-          type: 'ingredients',
-          heading,
-          items: ingredients,
-        });
-      }
-    }
-  }
-
-  return sections;
-}
 
 const parsedContent = parseRecipeContent(rawBody);
 const ingredientSections = parsedContent.filter(
@@ -324,7 +269,11 @@ const aggregateRating =
     {
       allSteps.length > 0 && (
         <div class="mt-4">
-          <CookMode steps={allSteps} slug={slug} />
+          <CookMode
+            steps={allSteps}
+            slug={slug}
+            ingredientSections={ingredientSections}
+          />
         </div>
       )
     }
@@ -633,6 +582,14 @@ const aggregateRating =
 
       if (slug && section !== undefined && index !== undefined) {
         saveIngredientState(slug, section, index, checkbox.checked);
+        document
+          .querySelectorAll(
+            `.ingredient-checkbox[data-slug="${slug}"][data-section="${section}"][data-index="${index}"]`
+          )
+          .forEach((other) => {
+            const peer = other as HTMLInputElement;
+            if (peer !== checkbox) peer.checked = checkbox.checked;
+          });
       }
     }
   });
