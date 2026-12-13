@@ -12,9 +12,9 @@ source:
 notes: 'Inspired by the TikTok bowl. Quantities and method are a first-cook adaptation, not the creator’s recipe. For the golden yolk shown in the video, use a pasteurized egg yolk; a fully cooked fried egg also works.'
 ---
 
-## Marinated cucumbers
+## Ingredients
 
-### Ingredients
+### Marinated cucumbers
 
 - `200g` cucumber, thinly sliced
 - `2g` fine salt
@@ -22,28 +22,14 @@ notes: 'Inspired by the TikTok bowl. Quantities and method are a first-cook adap
 - `5ml` toasted sesame oil
 - `4g` sugar
 
-### Steps
-
-1. Toss the cucumber with the salt and leave for 10 minutes. Drain off the liquid.
-2. Stir together the vinegar, sesame oil and sugar. Toss with the cucumbers and leave them to marinate while you cook the steak.
-
-## Miso-butter rice
-
-### Ingredients
+### Miso-butter rice
 
 - `150g` Japanese short-grain rice
 - `200ml` water, or the amount specified on the rice packet
 - `20g` unsalted butter, softened
 - `15g` white miso
 
-### Steps
-
-1. Rinse and drain the rice. Bring it to a simmer with the water, cover and cook over low heat for about 12 minutes, or follow the packet directions. Take it off the heat and rest, covered, for 10 minutes.
-2. Mash the miso into the butter and fold it through the hot, fluffed rice just before serving.
-
-## Sticky soy sirloin and assembly
-
-### Ingredients
+### Sticky soy sirloin and assembly
 
 - `300g` sirloin steaks, about 2 cm thick
 - `10ml` neutral oil
@@ -55,9 +41,13 @@ notes: 'Inspired by the TikTok bowl. Quantities and method are a first-cook adap
 - `5g` garlic, finely grated
 - `2` pasteurized egg yolks or fully cooked fried eggs, optional
 
-### Steps
+## Steps
 
-1. Stir together the soy sauce, honey, vinegar, water, ginger and garlic. Pat the steaks dry.
-2. Heat the oil in a heavy pan over medium-high heat. Sear the steaks for about 2–3 minutes per side to start, then continue cooking as needed until a thermometer reads 63°C in the centre. Transfer to a plate and rest for at least 3 minutes.
-3. Lower the heat to medium and pour the soy mixture into the pan. Scrape up the browned bits and simmer for 1–2 minutes, until the glaze coats a spoon. Take the pan off the heat; loosen with a splash of water if it gets too thick.
-4. Slice the steak across the grain. Divide the rice and drained cucumbers between two bowls, arrange the steak over the rice and spoon over the glaze. Top with the egg, if using.
+1. Toss the cucumber with the salt and leave for 10 minutes. Drain off the liquid.
+2. Stir together the vinegar, sesame oil and sugar. Toss with the cucumbers and leave them to marinate while you cook the steak.
+3. Rinse and drain the rice. Bring it to a simmer with the water, cover and cook over low heat for about 12 minutes, or follow the packet directions. Take it off the heat and rest, covered, for 10 minutes.
+4. Mash the miso into the butter and fold it through the hot, fluffed rice just before serving.
+5. Stir together the soy sauce, honey, vinegar, water, ginger and garlic. Pat the steaks dry.
+6. Heat the oil in a heavy pan over medium-high heat. Sear the steaks for about 2–3 minutes per side to start, then continue cooking as needed until a thermometer reads 63°C in the centre. Transfer to a plate and rest for at least 3 minutes.
+7. Lower the heat to medium and pour the soy mixture into the pan. Scrape up the browned bits and simmer for 1–2 minutes, until the glaze coats a spoon. Take the pan off the heat; loosen with a splash of water if it gets too thick.
+8. Slice the steak across the grain. Divide the rice and drained cucumbers between two bowls, arrange the steak over the rice and spoon over the glaze. Top with the egg, if using.
