@@ -9,6 +9,13 @@ tags: [dinner]
 source:
   name: 'Recipetineats'
   url: 'https://www.recipetineats.com/potatoes-au-gratin/'
+timeline:
+  - before: 115
+    task: 'Preheat the oven, then slice and layer the potatoes'
+  - before: 95
+    task: 'Bake covered for 1 hour 15 minutes'
+  - before: 20
+    task: 'Uncover, add the cheese and bake until golden'
 ---
 
 ## Ingredients

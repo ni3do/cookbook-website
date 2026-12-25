@@ -9,6 +9,15 @@ tags: []
 source:
   name: 'Kuechengoetter'
   url: 'https://www.kuechengoetter.de/rezepte/klassische-apfelwaehe-98465'
+timeline:
+  - before: 105
+    task: 'Teig kneten und 30 Minuten kühl stellen'
+  - before: 85
+    task: 'Äpfel schneiden und Guss anrühren'
+  - before: 60
+    task: 'Ofen vorheizen, Teig auslegen und belegen'
+  - before: 45
+    task: 'Backen, danach kurz abkühlen lassen'
 ---
 
 ## Ingredients

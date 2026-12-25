@@ -8,6 +8,15 @@ servings: 1
 tags: [dessert]
 source:
   name: 'Manually transcribed'
+timeline:
+  - before: 325
+    task: 'Bake the sponge and let it cool'
+  - before: 260
+    task: 'Cook the cherry filling'
+  - before: 225
+    task: 'Whip the cream, then assemble and decorate'
+  - before: 180
+    task: 'Chill the cake for 2 to 3 hours'
 ---
 
 ## Ingredients
