@@ -11,15 +11,6 @@ source:
   url: 'https://lifebymikeg.com/blogs/all/a-master-class-in-neapolitan-pizza-making-full-breakdown'
 ---
 
-## Ingredients
-
-- `500g` water
-- `5g` honey
-- `5g` yeast
-- `400g` 00 flour
-- `300g` manitoba flour
-- `20g` salt
-
 ## Poolish
 
 ## Ingredients

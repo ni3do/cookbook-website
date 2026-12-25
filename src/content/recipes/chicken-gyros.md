@@ -15,7 +15,7 @@ source:
 
 ## Chicken Marinade
 
-- `2 lb` / 1 kg chicken thigh fillets, boneless skinless
+- `1kg` chicken thigh fillets, boneless skinless
 - `3` large garlic cloves, minced (~3 tsp)
 - `1 tbsp` white wine vinegar (or red wine or apple cider vinegar)
 - `3 tbsp` lemon juice
