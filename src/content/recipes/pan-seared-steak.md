@@ -11,6 +11,13 @@ notes: |
   Make the Béarnaise while the steak rests.
   Vegetarian alternative: press firm tofu, cube it, toss in cornflour and salt, then fry in the same pan before the steaks, or air-fry at 200°C for about 15 minutes.
   Prep time does not include 30–45 minutes tempering at room temperature.
+timeline:
+  - before: 55
+    task: 'Take the steaks out of the fridge and salt them'
+  - before: 20
+    task: 'Heat the pan, then sear and baste'
+  - before: 8
+    task: 'Rest the steaks'
 ---
 
 ## Ingredients

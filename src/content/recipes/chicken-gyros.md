@@ -9,6 +9,13 @@ tags: [dinner, chicken, grilling]
 source:
   name: 'Recipetineats'
   url: 'https://www.recipetineats.com/wprm_print/greek-chicken-gyros-with-tzaziki'
+timeline:
+  - before: 155
+    task: 'Marinate the chicken, at least 2 hours and up to 24'
+  - before: 55
+    task: 'Make the tzatziki and let it sit for 20 minutes'
+  - before: 25
+    task: 'Cook the chicken, rest it for 5 minutes and warm the pita'
 ---
 
 ## Ingredients

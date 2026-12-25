@@ -9,6 +9,17 @@ tags: [vegan, italian, dinner, vegetarian]
 source:
   name: 'Lifebymikeg'
   url: 'https://lifebymikeg.com/blogs/all/a-master-class-in-neapolitan-pizza-making-full-breakdown'
+timeline:
+  - before: 1260
+    task: 'Mix the poolish. After 1 hour 15 minutes it goes in the fridge for at least 16 hours'
+  - before: 215
+    task: 'Mix and knead the dough, then let it rest'
+  - before: 115
+    task: 'Divide the dough, shape the balls and let them rise'
+  - before: 60
+    task: 'Preheat the oven and stone as hot as they go'
+  - before: 15
+    task: 'Stretch, top and bake'
 ---
 
 ## Poolish
