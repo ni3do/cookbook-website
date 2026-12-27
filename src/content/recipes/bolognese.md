@@ -9,6 +9,13 @@ tags: [italian, dinner]
 source:
   name: 'Bonappetit'
   url: 'https://www.bonappetit.com/recipe/bas-best-bolognese?srsltid=AfmBOorr14XTG-VMQTmbsm9NK2WdwWPXjlvPMH_zCV9JbnB7mNtMIrl0'
+timeline:
+  - before: 185
+    task: 'Chop the vegetables, then brown the meat and build the sauce'
+  - before: 135
+    task: 'Add stock and milk, then simmer for at least 2 hours'
+  - before: 15
+    task: 'Cook the pasta'
 ---
 
 ## Ingredients

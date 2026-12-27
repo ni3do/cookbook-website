@@ -3,12 +3,27 @@ title: 'Pulled Pork'
 image: 'pulled-pork.jpg'
 author: 'Simon'
 prep_time: 15
-cook_time: 30
+cook_time: 420
 servings: 8
 tags: []
 source:
   name: 'Schweizerfleisch'
   url: 'https://schweizerfleisch.ch/rezepte/pulled-pork-burger-perfekt-zubereiten'
+timeline:
+  - before: 2040
+    task: 'Rub the meat and chill for 24 hours'
+  - before: 585
+    task: 'Take the meat out of the fridge'
+  - before: 465
+    task: 'Preheat the oven'
+  - before: 450
+    task: 'Braise with the lid on for 4 hours'
+  - before: 210
+    task: 'Take the lid off and cook for 3 more hours, basting in the first'
+  - before: 45
+    task: 'Make the coleslaw and chill it'
+  - before: 30
+    task: 'Rest the meat for 20 minutes, then shred'
 ---
 
 ## Ingredients

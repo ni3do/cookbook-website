@@ -1,0 +1,6 @@
+{
+  "name": "The Kyburz Table",
+  "site": "https://recipes.kyburz.dev",
+  "imports": true,
+  "runner": "http://claude-runner:8080"
+}

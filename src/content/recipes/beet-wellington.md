@@ -6,6 +6,15 @@ prep_time: 60
 cook_time: 70
 servings: 4
 tags: [vegan, dinner]
+timeline:
+  - before: 145
+    task: 'Soak the porcini, then cook the filling and let it cool'
+  - before: 90
+    task: 'Wrap the beets and filling in pastry, then chill for 30 minutes'
+  - before: 55
+    task: 'Preheat the oven'
+  - before: 40
+    task: 'Bake for 30 minutes, then rest briefly'
 ---
 
 ## Ingredients

@@ -9,6 +9,13 @@ tags: [dessert, cookies]
 source:
   name: 'Kitchenstories'
   url: 'https://www.kitchenstories.com/de/rezepte/kokosmakronen'
+timeline:
+  - before: 150
+    task: 'Mix the coconut and chill for 1 hour'
+  - before: 75
+    task: 'Shape and bake, then let cool'
+  - before: 20
+    task: 'Dip in chocolate and let it set'
 ---
 
 ## Ingredients

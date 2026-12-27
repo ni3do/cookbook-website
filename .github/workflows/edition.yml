@@ -1,0 +1,31 @@
+name: Jarvis release
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - 'edition.json'
+      - 'src/content/recipes/**'
+      - 'public/images/recipes/**'
+      - '.github/workflows/**'
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: cookbook-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  edition:
+    uses: ni3do/cookbook-engine/.github/workflows/edition.yml@8b4b5d09de8a2496a173cf5d3080070b431f7a9f
+    permissions:
+      contents: write
+      packages: write
+    with:
+      channel: canary
+      site: https://recipes.kyburz.dev
+      promotion: manifest

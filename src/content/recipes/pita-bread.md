@@ -9,6 +9,15 @@ tags: [bread]
 source:
   name: 'Backenmachtgluecklich'
   url: 'https://www.backenmachtgluecklich.de/rezepte/pita-brot.html#wprm-recipe-container-459753'
+timeline:
+  - before: 120
+    task: 'Knead the dough and let it rise for 1 hour'
+  - before: 50
+    task: 'Shape the pitas and let them rise for 20 minutes'
+  - before: 35
+    task: 'Preheat the oven'
+  - before: 20
+    task: 'Bake both trays'
 ---
 
 ## Ingredients

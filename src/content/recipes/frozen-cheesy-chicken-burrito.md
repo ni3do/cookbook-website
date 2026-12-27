@@ -9,6 +9,13 @@ tags: [dinner, lunch]
 source:
   name: 'Tiktok'
   url: 'https://www.tiktok.com/@stealth_health_life/video/7454010078098771230?lang=en'
+timeline:
+  - before: 290
+    task: 'Start the slow cooker, 3 to 4 hours on low'
+  - before: 40
+    task: 'Add the rice and cook until done'
+  - before: 15
+    task: 'Stir in the rest and roll the burritos'
 ---
 
 ## Ingredients

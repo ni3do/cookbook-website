@@ -9,6 +9,15 @@ tags: []
 source:
   name: 'Fooby'
   url: 'https://fooby.ch/de/rezepte/16713/vegane-gyoza'
+timeline:
+  - before: 115
+    task: 'Knead the dough and let it rest for 1 hour'
+  - before: 75
+    task: 'Cook the filling and let it cool'
+  - before: 45
+    task: 'Roll out the wrappers, then fill and fold'
+  - before: 15
+    task: 'Fry and steam the gyoza'
 ---
 
 ## Ingredients

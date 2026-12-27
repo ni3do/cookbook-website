@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cookbook
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: cookbook
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: cookbook
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: cookbook
+          image: ghcr.io/ni3do/cookbook-website
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: app
+              containerPort: 4321
+          resources:
+            requests:
+              cpu: 75m
+              memory: 96Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+          envFrom:
+            - secretRef:
+                name: cookbook-runtime
+          startupProbe:
+            httpGet: &probe
+              path: /
+              port: app
+            periodSeconds: 3
+            failureThreshold: 35
+          readinessProbe:
+            httpGet: *probe
+            periodSeconds: 5
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+              subPath: data
+              readOnly: false
+            - name: data
+              mountPath: /uploads
+              subPath: uploads
+              readOnly: false
+      imagePullSecrets:
+        - name: ghcr-pull
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: cookbook

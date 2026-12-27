@@ -9,6 +9,21 @@ tags: [dinner, beef]
 source:
   name: 'Gordonramsay'
   url: 'https://www.gordonramsay.com/gr/recipes/beef-wellington/'
+timeline:
+  - before: 870
+    task: 'Wrap the beef in cling film and chill overnight'
+  - before: 150
+    task: 'Sear the beef and cook the mushrooms'
+  - before: 125
+    task: 'Roll the beef in mushrooms and ham, then chill for 30 minutes'
+  - before: 105
+    task: 'Start the sauce, which simmers for 1 hour'
+  - before: 80
+    task: 'Wrap in pastry and chill for 30 minutes'
+  - before: 50
+    task: 'Preheat the oven'
+  - before: 35
+    task: 'Bake, then rest for 10 minutes'
 ---
 
 ## Ingredients
