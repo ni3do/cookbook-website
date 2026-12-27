@@ -1,7 +1,7 @@
 ---
 title: 'Sticky Soy Sirloin Bowls with Miso-Butter Rice'
 image: 'sticky-soy-sirloin-bowls.webp'
-author: 'Simon Kyburz'
+author: 'Simon'
 prep_time: 15
 cook_time: 20
 servings: 2
