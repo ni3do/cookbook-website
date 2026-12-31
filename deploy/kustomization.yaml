@@ -3,7 +3,7 @@ kind: Kustomization
 namespace: jarvis-apps
 resources:
   - deployment.yaml
-# Source revision: 69272b84665875e9df2292aec6ccc3128db2ef7b
+# Source revision: 17d479001247236acb811515515620c9d80ad43c
 images:
   - name: ghcr.io/ni3do/cookbook-website
-    digest: sha256:b20ce6bc8721eda302447eb088d8bfa7998db80c8a98468b35713e3aa62ca98b
+    digest: sha256:805ba7066d89c3eba93775cce33fecafc89b0ffd3124d4cff97a8f82e5755417
