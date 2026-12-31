@@ -2,5 +2,6 @@
   "name": "The Kyburz Table",
   "site": "https://recipes.kyburz.dev",
   "imports": true,
-  "runner": "http://claude-runner:8080"
+  "runner": "http://claude-runner:8080",
+  "statsId": "b10c0000-0000-4000-8000-000000000003"
 }
